@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyen roblox.com - Shop Acc Roblox Uy Tín Giá Rẻ</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f6f9;
+            color: #1f2937;
+            line-height: 1.5;
+        }
+        /* Header & Menu 3 gạch */
+        header {
+            background-color: #ffffff;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .menu-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #111827;
+        }
+        .brand-name {
+            font-weight: 800;
+            font-size: 18px;
+            color: #111827;
+            letter-spacing: 0.3px;
+        }
+        .user-status {
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+        }
+        .badge-id {
+            background: #e5e7eb;
+            padding: 3px 7px;
+            border-radius: 5px;
+            font-weight: 600;
+            color: #374151;
+        }
+        .badge-balance {
+            background: #dcfce7;
+            color: #166534;
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: 700;
+        }
+        .btn-top-login {
+            background: #2563eb;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Sidebar Menu */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 199;
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -285px;
+            width: 280px;
+            height: 100%;
+            background: #ffffff;
+            z-index: 200;
+            transition: left 0.28s ease;
+            box-shadow: 2px 0 12px rgba(0,0,0,0.12);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .sidebar.open {
+            left: 0;
+        }
+        .sidebar-header {
+            padding: 18px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .sidebar-user-info {
+            padding: 14px 18px;
+            background: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 14px;
+        }
+        .sidebar-user-info p {
+            margin-bottom: 4px;
+        }
+        .sidebar-nav {
+            list-style: none;
+            padding: 10px 0;
+        }
+        .sidebar-nav li {
+            padding: 12px 18px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            border-bottom: 1px solid #f3f4f6;
+            transition: background 0.15s;
+        }
+        .sidebar-nav li:hover {
+            background: #f3f4f6;
+        }
+        .admin-nav-group {
+            background: #fef2f2;
+            border-top: 1px solid #fecaca;
+        }
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 16px 18px;
+            border-top: 1px solid #e5e7eb;
+            font-size: 13px;
+            background: #f9fafb;
+        }
+        .sidebar-footer a {
+            color: #2563eb;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 5px;
+            margin-right: 10px;
+            font-weight: 600;
+        }
+
+        /* Container & Sections */
+        .container {
+            max-width: 850px;
+            margin: 18px auto;
+            padding: 0 14px 50px;
+        }
+        .section {
+            display: none;
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            margin-bottom: 18px;
+        }
+        .section.active {
+            display: block;
+        }
+
+        /* Banner */
+        .banner-box {
+            margin-bottom: 18px;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            background: #fff;
+        }
+        .banner-box img {
+            width: 100%;
+            display: block;
+            max-height: 240px;
+            object-fit: cover;
+        }
+
+        /* Auth Forms */
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #d1d5db;
+            background: #f9fafb;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .tab-btn.active {
+            background: #2563eb;
+            color: #fff;
+            border-color: #2563eb;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: #374151;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+        input:focus, textarea:focus {
+            border-color: #2563eb;
+        }
+        .btn {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 6px;
+        }
+        .btn-primary {
+            background: #2563eb;
+            color: #fff;
+        }
+        .btn-success {
+            background: #16a34a;
+            color: #fff;
+        }
+        .btn-secondary {
+            background: #e5e7eb;
+            color: #1f2937;
+        }
+        .btn-danger {
+            background: #dc2626;
+            color: #fff;
+        }
+        .saved-accounts-box {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px dashed #d1d5db;
+            font-size: 13px;
+        }
+        .saved-acc-chip {
+            display: inline-block;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1d4ed8;
+            padding: 5px 10px;
+            border-radius: 6px;
+            margin: 4px 4px 0 0;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        /* Product Card */
+        .product-card {
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 16px;
+            margin-top: 14px;
+            background: #fafafa;
+        }
+        .stock-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+        .stock-in {
+            background: #dcfce7;
+            color: #15803d;
+        }
+        .stock-out {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+        .product-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .product-price {
+            font-size: 20px;
+            font-weight: 800;
+            color: #dc2626;
+            margin: 8px 0 12px;
+        }
+
+        /* Deposit QR */
+        .qr-container {
+            text-align: center;
+            background: #f9fafb;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid #e5e7eb;
+            margin: 12px 0;
+        }
+        .qr-container img {
+            max-width: 240px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+        }
+        .transfer-box {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 14px;
+            font-size: 14px;
+        }
+        .transfer-syntax {
+            display: inline-block;
+            background: #1d4ed8;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 5px;
+            font-weight: 700;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+        .quick-amounts {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .quick-btn {
+            flex: 1;
+            padding: 9px;
+            background: #fff;
+            border: 1px solid #2563eb;
+            color: #2563eb;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .quick-btn:hover {
+            background: #2563eb;
+            color: #fff;
+        }
+
+        /* Tables */
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 12px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th, td {
+            border: 1px solid #e5e7eb;
+            padding: 9px 10px;
+            text-align: left;
